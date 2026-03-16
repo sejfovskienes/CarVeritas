@@ -16,25 +16,28 @@ const BRAND = {
 
 const TIPS = [
   {
-    icon: Search,
-    title: "Include the VIN",
-    body: `Paste the full 17-character VIN for instant, precise results. Example: "What can you tell me about VIN 1HGCM82633A123456?"`,
+    icon: CheckCircle,
+    title: "Наведете бренд, модел и година на возилото",
+    body: `За да добиете точни одговори наведете ги информациите за возилото.`,
   },
   {
     icon: MessageSquare,
-    title: "Be specific about your concern",
-    body: `Instead of "Is this car good?", try "Has this vehicle been in any accidents or had a salvage title?"`,
+    title: "Јасно поставете го вашето прашање",
+    body: `Нведете ги точно критериумите на возилото кои сакате да бидат анализирани/споредени.`,
   },
   {
     icon: Lightbulb,
-    title: "Ask one thing at a time",
-    body: "Breaking your question into parts gets clearer answers. Ask about mileage first, then ownership history separately.",
+    title: "Користете Кирилица за најдобри резултати",
+    body: "Системот е дизајниран да користи Кирилица, во спротивно резултатите може да видат не соодветни.",
   },
-  {
-    icon: CheckCircle,
-    title: "Mention the make, model & year",
-    body: `If you don't have a VIN handy, providing "2019 Toyota Camry" helps narrow down the information significantly.`,
-  },
+  
+];
+
+const EXAMPLE_QUESTIONS = [
+  "Колку чини возилото _ во Македонија?",
+  "Лоцирај го дефектот преку опис:",
+  "Колку би чинела санација на _ дефект?",
+  "Колку гориво троши возилото _?",
 ];
 
 /* -- Help Modal ------------------------------------------- */
@@ -98,7 +101,7 @@ function HelpModal({ onClose }) {
                   color: BRAND.white,
                 }}
               >
-                How to ask better questions
+                Како да поставите подобри прашања?
               </span>
             </div>
             <button
@@ -135,7 +138,7 @@ function HelpModal({ onClose }) {
                 lineHeight: "1.6",
               }}
             >
-              Get the most accurate vehicle information by following these tips when chatting with CarVeritas.
+              
             </p>
 
             {TIPS.map(({ icon: Icon, title, body }, i) => (
@@ -335,7 +338,7 @@ const INITIAL_MESSAGES = [
   {
     id: 1,
     role: "assistant",
-    text: "Welcome to CarVeritas! I'm here to help you verify vehicle history and get transparent car information. What can I assist you with today?",
+    text: "Здраво! Тука сум за да ви помогнам околу прашањата за авто маркетот во Македонија. Како можам да ви помогнам денес?",
     timestamp: new Date(Date.now() - 120000),
   },
 ];
@@ -475,22 +478,13 @@ export default function CarVeritasChatroom() {
                       fontWeight: "700",
                       verticalAlign: "middle",
                       position: "relative",
-                      top: "-1px",
+                      // top: "-1px",
                     }}
                   >
-                    -
+                    ✓
                   </span>
                 </div>
-                <div
-                  style={{
-                    fontSize: "14px",
-                    color: "rgba(255,255,255,0.7)",
-                    fontWeight: "400",
-                    marginTop: "3px",
-                  }}
-                >
-                  Vehicle History Assistant
-                </div>
+               
               </div>
             </div>
 
@@ -556,6 +550,49 @@ export default function CarVeritasChatroom() {
           {/* -- Divider -- */}
           <div style={{ height: "1px", background: BRAND.border, flexShrink: 0 }} />
 
+          {/* Example question chips */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "8px",
+              margin: "14px 0 0",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {EXAMPLE_QUESTIONS.map((q, i) => (
+              <button
+                key={i}
+                onClick={() => setInput(q)}
+                style={{
+                  background: BRAND.white,
+                  border: `1.5px solid ${BRAND.green}`,
+                  borderRadius: "20px",
+                  padding: "7px 14px",
+                  fontSize: "13px",
+                  fontFamily: "'DM Sans', sans-serif",
+                  color: BRAND.green,
+                  cursor: "pointer",
+                  lineHeight: "1.4",
+                  transition: "background 0.15s, color 0.15s",
+                  outline: "none",
+                  textAlign: "left",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = BRAND.green;
+                  e.currentTarget.style.color = BRAND.white;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = BRAND.white;
+                  e.currentTarget.style.color = BRAND.green;
+                }}
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+
           {/* -- Input bar -- */}
           <div
             style={{
@@ -583,7 +620,7 @@ export default function CarVeritasChatroom() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about vehicle history, VIN lookup, accident reports-"
+                placeholder="Поставете го вашето прашање или искористете еден од шаблоните, притоа наведете дополнителни информации..."
                 rows={1}
                 style={{
                   flex: 1,
